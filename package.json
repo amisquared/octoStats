@@ -7,9 +7,12 @@
     "typecheck": "bun check"
   },
   "devDependencies": {
-    "@types/bun": "latest"
+    "@types/bun": "^1.4.5"
   },
   "peerDependencies": {
     "typescript": "^7"
+  },
+  "dependencies": {
+    "zod": "^4.6.7"
   }
 }
