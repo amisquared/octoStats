@@ -2,7 +2,7 @@ import { handleCollect } from "./routes/collect";
 import { PORT } from "./config"
 
 const server = Bun.serve({
-    port: 3000,
+    port: PORT,
     async fetch(req, server) {
         const url = new URL(req.url);
 
