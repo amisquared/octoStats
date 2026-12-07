@@ -26,5 +26,9 @@ await sql`
     CREATE INDEX IF NOT EXISTS idx_events_visitor ON events(visitor_hash)
 `;
 
+await sql`
+    CREATE INDEX IF NOT EXISTS idx_events_device_type ON events(device_type);
+`;
+
 console.log("Migration 00 complete");
 await sql.close();

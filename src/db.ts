@@ -29,8 +29,8 @@ export async function getPageViews(days: number) {
         SELECT date(timestamp / 1000, 'unixepoch') as date, COUNT(*) as views
         FROM events
         WHERE timestamp > (strftime('%s','now') - ${days * 86400}) * 1000
-            AND device_type != 'bot'
-        GROUP BY DATE(timestamp)
+            AND device_type NOT IN ('bot', 'ai', 'scraper')
+        GROUP BY date(timestamp / 1000, 'unixepoch')
         ORDER BY date ASC
     `;
 }
@@ -40,7 +40,7 @@ export async function getTopPages(days: number, limit = 10) {
         SELECT path, COUNT(*) as views
         FROM events
         WHERE timestamp > (strftime('%s','now') - ${days * 86400}) * 1000
-            AND device_type != 'bot'
+            AND device_type NOT IN ('bot', 'ai', 'scraper')
         GROUP BY path
         ORDER BY views DESC
         LIMIT ${limit}
@@ -76,8 +76,8 @@ export async function getUniqueVisitors(days: number) {
         FROM events
         WHERE timestamp > (strftime('%s','now') - ${days * 86400}) * 1000
             AND visitor_hash IS NOT NULL
-            AND device_type != 'bot'
-        GROUP BY DATE(timestamp)
+            AND device_type NOT IN ('bot', 'ai', 'scraper')
+        GROUP BY date(timestamp / 1000, 'unixepoch')
         ORDER BY date ASC
     `
 }
@@ -88,7 +88,7 @@ export async function getTopOS(days: number, limit = 10) {
         FROM events
         WHERE timestamp > (strftime('%s','now') - ${days * 86400}) * 1000
             AND os IS NOT NULL
-            AND device_type != 'bot'
+            AND device_type NOT IN ('bot', 'ai', 'scraper')
         GROUP BY os
         ORDER BY views DESC
         LIMIT ${limit}
@@ -101,7 +101,7 @@ export async function getTopBrowser(days: number, limit = 10) {
         FROM events
         WHERE timestamp > (strftime('%s','now') - ${days * 86400}) * 1000
             AND browser IS NOT NULL
-            AND device_type != 'bot'
+            AND device_type NOT IN ('bot', 'ai', 'scraper')
         GROUP BY browser
         ORDER BY views DESC
         LIMIT ${limit}
@@ -114,7 +114,7 @@ export async function getTopDVendor(days: number, limit = 10) {
         FROM events
         WHERE timestamp > (strftime('%s','now') - ${days * 86400}) * 1000
             AND device_vendor IS NOT NULL
-            AND device_type != 'bot'
+            AND device_type NOT IN ('bot', 'ai', 'scraper')
         GROUP BY device_vendor
         ORDER BY views DESC
         LIMIT ${limit}
@@ -128,9 +128,45 @@ export async function getTopReferrer(days: number, limit = 10) {
         WHERE timestamp > (strftime('%s','now') - ${days * 86400}) * 1000
             AND referrer IS NOT NULL
             AND referrer != ''
-            AND device_type != 'bot'
+            AND device_type NOT IN ('bot', 'ai', 'scraper')
         GROUP BY referrer
         ORDER BY views DESC
         LIMIT ${limit}
+    `;
+}
+
+export async function getBotViews(days: number) {
+    return await sql`
+        SELECT COUNT(*) as views
+        FROM events
+        WHERE timestamp > (strftime('%s','now') - ${days * 86400}) * 1000
+            AND device_type IN ('bot', 'ai', 'scraper')
+    `;
+}
+
+export async function getAIAssistants(days: number) {
+    return await sql`
+        SELECT COUNT(*) as views
+        FROM events
+        WHERE timestamp > (strftime('%s','now') - ${days * 86400}) * 1000
+            AND device_type = 'ai'
+    `;
+}
+
+export async function getAIScrapers(days: number) {
+    return await sql`
+        SELECT COUNT(*) as views
+        FROM events
+        WHERE timestamp > (strftime('%s','now') - ${days * 86400}) * 1000
+            AND device_type = 'scraper'
+    `;
+}
+
+export async function getCrawlers(days: number) {
+    return await sql`
+        SELECT COUNT(*) as views
+        FROM events
+        WHERE timestamp > (strftime('%s','now') - ${days * 86400}) * 1000
+            AND device_type = 'bot'
     `;
 }
