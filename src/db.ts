@@ -6,13 +6,16 @@ export async function insertEvent(event: {
     path: string;
     referrer: string | null;
     userAgent: string | null;
+    browser: string | null;
+    cpuArch: string | null;
+    deviceVendor: string | null;
     deviceType: string | null;
     country: string | null;
     timestamp: number;
 }) {
     await sql`
-        INSERT INTO events (path, referrer, user_agent, device_type, country, timestamp)
-        VALUES (${event.path}, ${event.referrer}, ${event.userAgent}, ${event.deviceType}, ${event.country}, to_timestamp(${event.timestamp}))
+        INSERT INTO events (path, referrer, user_agent, browser, cpu_arch, device_vendor, device_type, country, timestamp)
+        VALUES (${event.path}, ${event.referrer}, ${event.userAgent}, ${event.browser}, ${event.cpuArch}, ${event.deviceVendor}, ${event.deviceType}, ${event.country}, to_timestamp(${event.timestamp}))
     `; 
 }
 
