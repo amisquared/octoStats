@@ -15,11 +15,12 @@ export async function insertEvent(event: {
     deviceVendor: string | null;
     deviceType: string | null;
     country: string | null;
+    visitorHash: string | null;
     timestamp: number;
 }) {
     await sql`
-        INSERT INTO events (path, referrer, user_agent, browser, cpu_arch, os, device_vendor, device_type, country, timestamp)
-        VALUES (${event.path}, ${event.referrer}, ${event.userAgent}, ${event.browser}, ${event.cpuArch}, ${event.os}, ${event.deviceVendor}, ${event.deviceType}, ${event.country}, ${event.timestamp})
+        INSERT INTO events (path, referrer, user_agent, browser, cpu_arch, os, device_vendor, device_type, country, visitor_hash, timestamp)
+        VALUES (${event.path}, ${event.referrer}, ${event.userAgent}, ${event.browser}, ${event.cpuArch}, ${event.os}, ${event.deviceVendor}, ${event.deviceType}, ${event.country}, ${event.visitorHash}, ${event.timestamp})
     `; 
 }
 
@@ -65,4 +66,16 @@ export async function getTopCountries(days: number, limit = 10) {
         ORDER BY views DESC
         LIMIT ${limit}
     `;
+}
+
+export async function getUniqueVisitors(days: number) {
+    return await sql`
+        SELECT DATE(timestamp) as date, COUNT(DISTINCT visitor_hash) as visitors
+        FROM events
+        WHERE timestamp > NOW() - INTERVAL '1 day' * ${days}
+        AND visitor_hash IS NOT NULL
+        AND device_type != 'bot'
+        GROUP BY DATE(timestamp)
+        ORDER BY date ASC
+    `
 }
