@@ -79,3 +79,56 @@ export async function getUniqueVisitors(days: number) {
         ORDER BY date ASC
     `
 }
+
+export async function getTopOS(days: number, limit = 10) {
+    return await sql`
+        SELECT os, COUNT(*) as views
+        FROM events
+        WHERE timestamp > (strftime('%s','now') - ${days * 86400}) * 1000
+            AND os IS NOT NULL
+            AND device_type != 'bot'
+        GROUP BY os
+        ORDER BY views DESC
+        LIMIT ${limit}
+    `;
+}
+
+export async function getTopBrowser(days: number, limit = 10) {
+    return await sql`
+        SELECT browser, COUNT(*) as views
+        FROM events
+        WHERE timestamp > (strftime('%s','now') - ${days * 86400}) * 1000
+            AND browser IS NOT NULL
+            AND device_type != 'bot'
+        GROUP BY browser
+        ORDER BY views DESC
+        LIMIT ${limit}
+    `;
+}
+
+export async function getTopDVendor(days: number, limit = 10) {
+    return await sql`
+        SELECT device_vendor, COUNT(*) as views
+        FROM events
+        WHERE timestamp > (strftime('%s','now') - ${days * 86400}) * 1000
+            AND device_vendor IS NOT NULL
+            AND device_type != 'bot'
+        GROUP BY device_vendor
+        ORDER BY views DESC
+        LIMIT ${limit}
+    `;
+}
+
+export async function getTopReferrer(days: number, limit = 10) {
+    return await sql`
+        SELECT referrer, COUNT(*) as views
+        FROM events
+        WHERE timestamp > (strftime('%s','now') - ${days * 86400}) * 1000
+            AND referrer IS NOT NULL
+            AND referrer != ''
+            AND device_type != 'bot'
+        GROUP BY referrer
+        ORDER BY views DESC
+        LIMIT ${limit}
+    `;
+}
