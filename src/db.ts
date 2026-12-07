@@ -29,20 +29,22 @@ export async function getPageViews(days: number) {
         SELECT date(timestamp / 1000, 'unixepoch') as date, COUNT(*) as views
         FROM events
         WHERE timestamp > (strftime('%s','now') - ${days * 86400}) * 1000
+            AND device_type != 'bot'
         GROUP BY DATE(timestamp)
         ORDER BY date ASC
     `;
 }
 
 export async function getTopPages(days: number, limit = 10) {
-  return await sql`
-    SELECT path, COUNT(*) as views
-    FROM events
-    WHERE timestamp > (strftime('%s','now') - ${days * 86400}) * 1000
-    GROUP BY path
-    ORDER BY views DESC
-    LIMIT ${limit}
-  `;
+    return await sql`
+        SELECT path, COUNT(*) as views
+        FROM events
+        WHERE timestamp > (strftime('%s','now') - ${days * 86400}) * 1000
+            AND device_type != 'bot'
+        GROUP BY path
+        ORDER BY views DESC
+        LIMIT ${limit}
+    `;
 }
 
 export async function getTopDevices(days: number) {
@@ -73,8 +75,8 @@ export async function getUniqueVisitors(days: number) {
         SELECT date(timestamp / 1000, 'unixepoch') as date, COUNT(*) as views, COUNT(DISTINCT visitor_hash) as visitors
         FROM events
         WHERE timestamp > (strftime('%s','now') - ${days * 86400}) * 1000
-        AND visitor_hash IS NOT NULL
-        AND device_type != 'bot'
+            AND visitor_hash IS NOT NULL
+            AND device_type != 'bot'
         GROUP BY DATE(timestamp)
         ORDER BY date ASC
     `
