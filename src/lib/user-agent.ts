@@ -43,3 +43,8 @@ export function getDeviceVendor(ua: string | null): string | null {
     if (!ua) return null;
     return new UAParser(ua).getDevice().vendor ?? null;
 }
+
+export function getOS(ua: string | null): string | null {
+    if (!ua) return null;
+    return new UAParser(ua).getOS().name ?? null;
+}
