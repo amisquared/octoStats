@@ -1,4 +1,7 @@
-import { sql, SQL } from "bun";
+import { SQL } from "bun";
+import { SQLITE_DB } from "./config"
+
+const sql = new SQL(SQLITE_DB)
 
 export { sql };
 
@@ -16,7 +19,7 @@ export async function insertEvent(event: {
 }) {
     await sql`
         INSERT INTO events (path, referrer, user_agent, browser, cpu_arch, os, device_vendor, device_type, country, timestamp)
-        VALUES (${event.path}, ${event.referrer}, ${event.userAgent}, ${event.browser}, ${event.cpuArch}, ${event.os}, ${event.deviceVendor}, ${event.deviceType}, ${event.country}, to_timestamp(${event.timestamp}))
+        VALUES (${event.path}, ${event.referrer}, ${event.userAgent}, ${event.browser}, ${event.cpuArch}, ${event.os}, ${event.deviceVendor}, ${event.deviceType}, ${event.country}, ${event.timestamp})
     `; 
 }
 
