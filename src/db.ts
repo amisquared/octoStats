@@ -1,0 +1,61 @@
+import { sql, SQL } from "bun";
+
+export { sql };
+
+export async function insertEvent(event: {
+    path: string;
+    referrer: string | null;
+    userAgent: string | null;
+    deviceType: string | null;
+    country: string | null;
+    timestamp: number;
+}) {
+    await sql`
+        INSERT INTO events (path, referrer, user_agent, device_type, country, timestamp)
+        VALUES (${event.path}, ${event.referrer}, ${event.userAgent}, ${event.deviceType}, ${event.country}, to_timestamp(${event.timestamp}))
+    `; 
+}
+
+export async function getPageViews(days: number) {
+    return await sql`
+        SELECT DATE(timestamp) as date, COUNT(*) as views
+        FROM events
+        WHERE timestamp > NOW() - INTERVAL '1 day' * ${days}
+        GROUP BY DATE(timestamp)
+        ORDER BY date ASC
+    `;
+}
+
+export async function getTopPages(days: number, limit = 10) {
+  return await sql`
+    SELECT path, COUNT(*) as views
+    FROM events
+    WHERE timestamp > NOW() - INTERVAL '1 days' * ${days}
+    GROUP BY path
+    ORDER BY views DESC
+    LIMIT ${limit}
+  `;
+}
+
+export async function getTopDevices(days: number) {
+    return await sql`
+        SELECT device_type, COUNT(*) as views
+        FROM events
+        WHERE timestamp > NOW() - INTERVAL '1 days' * ${days}
+            AND device_type IS NOT NULL
+        GROUP BY device_type
+        ORDER BY views DESC
+    `;
+}
+
+export async function getTopCountries(days: number, limit = 10) {
+    return await sql`
+        SELECT country, COUNT(*) as views
+        FROM events
+        WHERE timestamp > NOW() - INTERVAL '1 days' * ${days}
+            AND country IS NOT NULL
+        GROUP BY country
+        ORDER BY views DESC
+        LIMIT ${limit}
+    `;
+}
