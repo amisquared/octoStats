@@ -27,19 +27,19 @@ export function getDeviceType(ua: string | null): DeviceType {
     return "desktop";
 }
 
-export function getCPU(ua: string | null): string {
-    if (!ua) return "unknown";
+export function getCPU(ua: string | null): string | null {
+    if (!ua) return null;
     
     const { architecture } = new UAParser(ua).getCPU()
-    return architecture ?? "unknown";
+    return architecture ?? null;
 }
 
-export function getBrowser(ua: string | null): string {
-    if (!ua) return "unknown";
-    return new UAParser(ua).getBrowser().name ?? "unknown";
+export function getBrowser(ua: string | null): string | null {
+    if (!ua) return null;
+    return new UAParser(ua).getBrowser().name ?? null;
 }
 
-export function getDeviceVendor(ua: string | null): string {
-    if (!ua) return "unknown";
-    return new UAParser(ua).getDevice().vendor ?? "unknown";
+export function getDeviceVendor(ua: string | null): string | null {
+    if (!ua) return null;
+    return new UAParser(ua).getDevice().vendor ?? null;
 }
