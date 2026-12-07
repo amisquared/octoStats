@@ -1,4 +1,5 @@
 import { handleCollect } from "./routes/collect";
+import { getRealIp } from "./lib/ip";
 import { PORT } from "./config"
 
 const server = Bun.serve({
@@ -7,7 +8,7 @@ const server = Bun.serve({
         const url = new URL(req.url);
 
         if (url.pathname === "/api/collect" && req.method === "POST") {
-            const ip = server.requestIP(req)?.address ?? null;
+            const ip = getRealIp(server, req);
             return handleCollect(req, ip);
         }
 
