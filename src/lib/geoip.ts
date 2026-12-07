@@ -1,7 +1,8 @@
 import { Reader } from "@maxmind/geoip2-node";
 import { readFileSync } from "node:fs"
+import { GEOIP_DB } from "../config"
 
-const DB_BUFFER = readFileSync(process.env.GEOIP_DB ?? "./data/GeoLite2-Country.mmdb");
+const DB_BUFFER = readFileSync(GEOIP_DB);
 const reader = Reader.openBuffer(DB_BUFFER);
 
 export function getCountryFromIp(ip: string | null): string | null {
