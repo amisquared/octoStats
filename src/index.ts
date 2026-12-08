@@ -6,7 +6,8 @@ import { handleStats } from "./routes/stats";
 const corsHeaders = {
     "Access-Control-Allow-Origin": CORS_ORIGIN,
     "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
-    "Access-Control-Allow-Headers": "Content-Type", 
+    "Access-Control-Allow-Headers": "Content-Type",
+    "Access-Control-Allow-Credentials": "true", 
 }
 
 const server = Bun.serve({
