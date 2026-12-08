@@ -13,7 +13,7 @@ const server = Bun.serve({
             return handleCollect(req, ip);
         }
 
-        if (url.pathname === "/api/v1/collect" && req.method === "GET") {
+        if (url.pathname === "/api/v1/stats" && req.method === "GET") {
             return handleStats(req);
         }
 
