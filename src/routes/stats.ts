@@ -6,7 +6,7 @@ export async function handleStats(req: Request) {
     const limit = Number(url.searchParams.get("limit") ?? "14");
 
     const [
-        views, visitors, topPages, topDevices, topCountries, 
+        pageviews, uniqueVisitors, topPages, topDevices, topCountries, 
         topOS, topBrowsers, topVendors, topReferrers,
     ] = await Promise.all([
         db.getPageViews(days),
@@ -21,7 +21,7 @@ export async function handleStats(req: Request) {
     ]);
 
     return Response.json({
-        views, visitors, topPages, topDevices, topCountries, 
+        pageviews, uniqueVisitors, topPages, topDevices, topCountries, 
         topOS, topBrowsers, topVendors, topReferrers,
     });
 }
