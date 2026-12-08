@@ -2,6 +2,10 @@
 
 A minimal statistics server!
 
+## Demo
+
+A demo is available, hosted in [Hack Club Nest](https://hackclub.app), [here](https://stats.milo.hackclub.app/). The dashboard's source code can be found in [here](https://github.com/amisquared/octoStats-example), under the same license.
+
 ## Get Started
 - Install dependencies:
 
